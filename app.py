@@ -7,9 +7,12 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 
 # Change this before deploying the project publicly.
-app.secret_key = "campusbuddy-secret-key"
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-key")
 
-DATABASE = "campusbuddy.db"
+DATABASE = os.environ.get(
+    "DATABASE_PATH",
+    "campusbuddy.db"
+)
 
 
 # --------------------------------------------------
@@ -836,5 +839,5 @@ if __name__ == "__main__":
     init_db()
 
     app.run(
-        debug=True
+        debug=False
     )
